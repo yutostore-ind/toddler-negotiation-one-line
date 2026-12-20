@@ -41,6 +41,9 @@ function validateEntry(entry: string): void {
   if (/https?:\/\//i.test(entry)) {
     throw new Error("entry must not contain links");
   }
+  if (!/[.!?]$/.test(entry)) {
+    throw new Error("entry must end with sentence punctuation");
+  }
 }
 
 function writeEntry(entry: string): void {
