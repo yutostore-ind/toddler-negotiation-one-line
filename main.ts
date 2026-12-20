@@ -14,6 +14,12 @@ function validateEntry(entry: string): void {
   if (entry.includes("\n") || entry.includes("\r")) {
     throw new Error("entry must be one line only");
   }
+  if (entry !== entry.trim()) {
+    throw new Error("entry must not have leading or trailing whitespace");
+  }
+  if (/https?:\/\//i.test(entry)) {
+    throw new Error("entry must not contain links");
+  }
 }
 
 validateEntry(ENTRY);
